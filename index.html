@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#071426">
+  <meta name="description" content="Uma pequena mensagem de Natal, feita com carinho.">
+  <title>Feliz Natal ✨</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="sky-glow"></div>
+  <div class="stars" aria-hidden="true"></div>
+  <canvas id="snow" aria-hidden="true"></canvas>
+
+  <main class="scene">
+    <p class="eyebrow">UMA MENSAGEM ESPECIAL PARA VOCÊ</p>
+    <h1>Feliz <span>Natal</span></h1>
+    <p class="intro">Que a magia desta noite encontre um cantinho no seu coração.</p>
+
+    <section class="christmas" aria-label="Árvore de Natal iluminada">
+      <div class="star-top">✦</div>
+      <div class="tree tree-one"></div>
+      <div class="tree tree-two"></div>
+      <div class="tree tree-three"></div>
+      <div class="trunk"></div>
+      <span class="ornament o1">●</span><span class="ornament o2">●</span>
+      <span class="ornament o3">●</span><span class="ornament o4">●</span>
+      <span class="ornament o5">●</span><span class="ornament o6">●</span>
+      <div class="tree-shadow"></div>
+      <div class="gift gift-red"><i></i></div>
+      <div class="gift gift-gold"><i></i></div>
+      <div class="gift gift-green"><i></i></div>
+    </section>
+
+    <button class="reveal-button" id="revealButton">Abrir minha mensagem <span>✧</span></button>
+
+    <section class="letter" id="letter" aria-live="polite" hidden>
+      <div class="letter-line"></div>
+      <p>Talvez este ano tenha sido cheio de desafios, mudanças e momentos que deixaram saudade. Mas, em meio a tudo isso, espero que você encontre motivos para sorrir e esperança para continuar acreditando em dias melhores.</p>
+      <p>Que nunca faltem carinho, paz, saúde e pessoas especiais pelo caminho. E que os pequenos momentos sejam, muitas vezes, os maiores presentes.</p>
+      <p class="closing">Você merece um Natal cheio de luz. ❤️</p>
+      <p class="signature">Com carinho, <span>Leonardo</span></p>
+    </section>
+
+    <div class="controls">
+      <button id="musicButton" class="small-button" aria-pressed="false">♫ Ativar música</button>
+      <button id="shareButton" class="small-button">↗ Compartilhar</button>
+    </div>
+    <p class="footer">Que a luz do Natal acompanhe você. ✨</p>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>

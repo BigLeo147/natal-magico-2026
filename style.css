@@ -1,0 +1,96 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap');
+
+:root {
+  --gold: #f5d58a;
+  --cream: #fff6e5;
+  --muted: #c6d1df;
+}
+* { box-sizing: border-box; }
+html { min-height: 100%; }
+body {
+  margin: 0; min-height: 100vh; overflow-x: hidden; color: var(--cream);
+  background: radial-gradient(ellipse at 50% 35%, #183858 0%, #0b1d32 45%, #050d19 100%);
+  font-family: Montserrat, sans-serif;
+}
+.sky-glow {
+  position: fixed; inset: -20%; pointer-events: none;
+  background: radial-gradient(ellipse at 50% 58%, #e4b85b18, transparent 38%);
+}
+.stars, .stars::before, .stars::after {
+  position: fixed; inset: 0; pointer-events: none; content: ""; opacity: .65;
+  background-image: radial-gradient(1px 1px at 8% 18%, #fff 98%, transparent),
+    radial-gradient(2px 2px at 22% 63%, #ffe7a8 98%, transparent),
+    radial-gradient(1px 1px at 41% 12%, #fff 98%, transparent),
+    radial-gradient(1px 1px at 76% 24%, #fff 98%, transparent),
+    radial-gradient(2px 2px at 88% 72%, #ffe7a8 98%, transparent),
+    radial-gradient(1px 1px at 65% 84%, #fff 98%, transparent);
+  background-size: 310px 260px;
+  animation: twinkle 5s ease-in-out infinite alternate;
+}
+.stars::before { transform: translate(70px, 40px) scale(1.2); opacity: .4; animation-delay: -2s; }
+.stars::after { transform: translate(-35px, 80px) scale(.8); opacity: .35; animation-delay: -3s; }
+@keyframes twinkle { from { opacity: .25; } to { opacity: .8; } }
+#snow { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2; }
+.scene {
+  position: relative; z-index: 1; width: min(720px, 92vw); margin: 0 auto;
+  min-height: 100vh; padding: 54px 0 32px; display: flex; align-items: center;
+  flex-direction: column; text-align: center;
+}
+.eyebrow { letter-spacing: .25em; font-size: .65rem; color: #d7c18e; margin: 0 0 10px; }
+h1 {
+  font: 500 clamp(3.8rem, 12vw, 6.5rem)/.95 "Cormorant Garamond", serif;
+  margin: 0; text-shadow: 0 0 32px #f4d38c35;
+}
+h1 span { color: var(--gold); font-style: italic; }
+.intro { color: var(--muted); font: 1rem "Cormorant Garamond", serif; letter-spacing: .04em; margin: 18px 0 0; }
+.christmas { position: relative; width: 270px; height: 315px; margin: 22px auto 5px; filter: drop-shadow(0 14px 22px #0008); }
+.tree { position: absolute; left: 50%; transform: translateX(-50%); width: 0; height: 0; border-left: solid transparent; border-right: solid transparent; }
+.tree-one { top: 57px; border-left-width: 54px; border-right-width: 54px; border-bottom: 91px solid #24634f; }
+.tree-two { top: 99px; border-left-width: 78px; border-right-width: 78px; border-bottom: 112px solid #1c5947; }
+.tree-three { top: 151px; border-left-width: 105px; border-right-width: 105px; border-bottom: 112px solid #174c3d; }
+.trunk { position: absolute; top: 260px; left: calc(50% - 13px); width: 26px; height: 36px; background: #70462e; border-radius: 2px; }
+.star-top { position: absolute; top: 20px; left: 0; right: 0; color: #ffe6a0; font-size: 35px; text-shadow: 0 0 9px #ffe7a0, 0 0 24px #f6c75c; animation: starPulse 2s infinite alternate; z-index: 1; }
+@keyframes starPulse { to { transform: scale(1.18); text-shadow: 0 0 16px #fff, 0 0 34px #f6c75c; } }
+.ornament { position: absolute; z-index: 2; font-size: 15px; color: #e8b957; text-shadow: 0 0 8px currentColor; }
+.o1 { top: 115px; left: 112px; color: #d95d58; } .o2 { top: 153px; left: 169px; color: #f4d78b; }
+.o3 { top: 184px; left: 91px; color: #80b9d0; } .o4 { top: 214px; left: 150px; color: #d95d58; }
+.o5 { top: 233px; left: 64px; color: #f4d78b; } .o6 { top: 132px; left: 190px; color: #80b9d0; }
+.tree-shadow { position: absolute; width: 235px; height: 18px; bottom: 0; left: 18px; border-radius: 50%; background: #02091299; filter: blur(8px); }
+.gift { position: absolute; bottom: 10px; width: 48px; height: 39px; border-radius: 3px; z-index: 3; box-shadow: 0 5px 12px #0005; }
+.gift::before { content: ""; position: absolute; left: 19px; top: 0; height: 100%; width: 9px; background: #f2d58b; }
+.gift i { position: absolute; top: -9px; left: 12px; width: 25px; height: 12px; border: 3px solid #f2d58b; border-radius: 50%; }
+.gift-red { left: 54px; background: #a83e43; transform: rotate(-5deg); }
+.gift-gold { left: 112px; bottom: 4px; background: #bd8a3f; width: 55px; height: 45px; }
+.gift-green { right: 40px; background: #276c56; transform: rotate(6deg); }
+.reveal-button {
+  border: 1px solid #d8b96e88; color: #fff3d5; background: #d5ad5b18; border-radius: 999px;
+  padding: 13px 24px; font: 500 .78rem Montserrat, sans-serif; letter-spacing: .05em;
+  cursor: pointer; transition: .25s; box-shadow: 0 0 25px #e7c57412;
+}
+.reveal-button:hover { background: #d5ad5b35; transform: translateY(-2px); box-shadow: 0 0 30px #e7c5742b; }
+.reveal-button span { color: var(--gold); margin-left: 7px; }
+.letter {
+  width: min(590px, 100%); margin: 25px auto 0; padding: 24px 26px;
+  background: #fff9ed0b; border: 1px solid #e9d29b35; border-radius: 14px;
+  color: #e4e8ed; font: 1.13rem/1.65 "Cormorant Garamond", serif;
+  animation: appear .9s ease both; box-shadow: 0 12px 50px #0002;
+}
+.letter p { margin: 0 0 13px; }
+.letter .closing { color: #f5d58a; font-size: 1.3rem; }
+.letter .signature { margin: 17px 0 0; font: .76rem Montserrat, sans-serif; color: #aebdca; }
+.signature span { color: var(--gold); }
+.letter-line { width: 42px; height: 1px; margin: 0 auto 18px; background: var(--gold); }
+@keyframes appear { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+.controls { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 22px; }
+.small-button { background: transparent; border: 1px solid #b8c5d044; color: #c9d5e1; border-radius: 99px; padding: 9px 14px; font: .68rem Montserrat, sans-serif; cursor: pointer; }
+.small-button:hover, .small-button[aria-pressed="true"] { border-color: #e5c77e99; color: #f5d58a; }
+.footer { color: #8d9cad; font-size: .63rem; letter-spacing: .08em; margin: 25px 0 0; }
+@media (max-width: 480px) {
+  .scene { padding-top: 42px; }
+  .intro { max-width: 290px; line-height: 1.5; }
+  .christmas { transform: scale(.9); transform-origin: top center; margin-bottom: -25px; }
+  .letter { padding: 20px 18px; font-size: 1.08rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
+}
